@@ -1,0 +1,5 @@
+{
+  "name": "Oopsie.Editor",
+  "references": ["Oopsie.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+  "includePlatforms": ["Editor"]
+}

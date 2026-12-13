@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Oopsie Clocksie</title>
+  <style>
+    :root{color-scheme:dark;background:#242136;color:#ffe8ba;font-family:monospace}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{display:grid;place-items:center;background:#242136}
+    #stage{position:relative;width:100%;height:100%;display:grid;place-items:center}
+    canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;outline:none}
+    #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#242136;padding:32px}
+    #loading h1{font-size:clamp(22px,4vw,38px);letter-spacing:-1px;margin:0 0 12px}
+    #loading p{color:#c8b8bd;margin:8px 0 20px;font-size:14px;line-height:1.6}
+    progress{width:min(320px,70vw);height:8px;accent-color:#d6a14a;margin:auto}
+    #error{color:#ffc4b6;max-width:550px;white-space:pre-wrap;line-height:1.5}
+    #entry{position:absolute;inset:0;background:#302b51;display:flex;align-items:center;overflow:hidden}
+    #entry::after{content:'';position:absolute;inset:0 0 0 43%;background:#48435f url('native-god.png') center/cover;border-left:3px solid #e0b45c}
+    .pitch{position:relative;z-index:1;width:43%;padding:32px}
+    .pitch img{display:block;width:100%;max-width:305px;image-rendering:pixelated;margin:0 0 22px}
+    .pitch p{font:15px/1.5 monospace;color:#ffe8ba;margin:0 0 23px}
+    button{font:700 16px monospace;cursor:pointer;min-height:44px;padding:12px 18px;border:2px solid #d6a14a;background:#a85243;color:#fff0cc;box-shadow:3px 3px 0 #171526}
+    button:hover{background:#bd6651}button:focus-visible{outline:3px solid #9cd0be;outline-offset:4px}
+    #watch{display:block;margin-top:13px;background:#242136;font-size:14px}
+    dialog{padding:0;border:2px solid #e0b45c;background:#171526;color:#ffe8ba;width:min(96vw,1100px);max-height:96vh;overflow:visible}
+    dialog::backdrop{background:#14121fe8}video{width:100%;display:block;background:#171526}
+    #close{position:absolute;right:8px;top:8px;z-index:2;min-width:44px;padding:8px;background:#242136}
+    @media(max-width:600px){.pitch{width:66%;padding:22px}.pitch img{max-width:225px}.pitch p{font-size:13px}#entry::after{left:55%;opacity:.55}}
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="game" width="960" height="540" tabindex="0" aria-label="Oopsie Clocksie game. Move with A and D or arrow keys, jump with Space, hold R to retry."></canvas>
+    <div id="loading"><h1>Oopsie Clocksie</h1><p>Rewinding a perfectly normal morning…<br>Desktop keyboard recommended.</p><progress id="progress" max="1" value="0"></progress><p id="error" role="alert"></p></div>
+    <section id="entry" aria-label="Oopsie Clocksie launch screen"><div class="pitch"><img src="logo.png" alt="Oopsie Clocksie"><p>You broke a clock.<br>It had a dad.</p><button id="play" type="button">Play game</button><button id="watch" type="button">▶ Watch trailer</button></div></section>
+    <dialog id="trailer"><button id="close" type="button" aria-label="Close trailer">×</button><video controls playsinline preload="none" poster="trailer-poster.png"><source src="trailer.mp4" type="video/mp4">Your browser cannot play this trailer.</video></dialog>
+  </main>
+  <script>
+    const canvas=document.querySelector('#game'),loading=document.querySelector('#loading'),progress=document.querySelector('#progress');
+    const config={dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:'Medissl',productName:'Oopsie Clocksie',productVersion:'{{{ PRODUCT_VERSION }}}'};
+    const loader=document.createElement('script');loader.src='Build/{{{ LOADER_FILENAME }}}';
+    loader.onload=()=>createUnityInstance(canvas,config,value=>progress.value=value).then(instance=>{loading.hidden=true;loading.style.display='none';canvas.focus();window.clocksie=instance}).catch(error=>document.querySelector('#error').textContent='The clock refused to start. Try a recent desktop browser, or download the Windows version.\n'+error);
+    loader.onerror=()=>document.querySelector('#error').textContent='The game files could not load. Refresh to try again.';
+    const entry=document.querySelector('#entry'),dialog=document.querySelector('#trailer'),video=dialog.querySelector('video');
+    document.querySelector('#play').addEventListener('click',()=>{entry.hidden=true;entry.style.display='none';document.body.appendChild(loader)});
+    document.querySelector('#watch').addEventListener('click',()=>{dialog.showModal();video.play().catch(()=>{})});
+    document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{video.pause();document.querySelector('#watch').focus()});
+    canvas.addEventListener('pointerdown',()=>canvas.focus());
+    window.addEventListener('keydown',event=>{if(document.activeElement===canvas&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code))event.preventDefault()});
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Optional account-level itch CSS. Native theme and artwork provide the same palette when CSS access is unavailable. */
+#wrapper{--paper:#ffe8ba;--brass:#e0b45c;--ink:#242136;background-color:#191724;color:var(--paper)}
+#wrapper #inner_column{background:#302b49;box-shadow:0 0 0 2px #554760;max-width:1000px}
+#wrapper .header{background:#242136;border-bottom:3px solid var(--brass)}
+#wrapper .header img{image-rendering:pixelated;display:block;width:100%;height:auto}
+#wrapper .formatted_description{font-family:Arial,sans-serif;font-size:16px;line-height:1.75;color:#eddfcf}
+#wrapper .formatted_description>p:first-child{font-size:23px;line-height:1.35;color:var(--paper)}
+#wrapper .formatted_description h2{color:var(--brass);font-size:25px;line-height:1.25;margin:2em 0 .7em;letter-spacing:-.5px}
+#wrapper .formatted_description li{margin:.65em 0;padding-left:.25em}
+#wrapper .formatted_description table{width:100%;border-collapse:collapse;background:#29243e}
+#wrapper .formatted_description td{border-bottom:1px solid #50445c;padding:12px 14px;vertical-align:top}
+#wrapper .formatted_description td:first-child{color:var(--brass);width:24%}
+#wrapper a{color:#f1bf6b;text-underline-offset:3px}
+#wrapper .button{background:#a85243;color:#fff0cc;border:2px solid #d28c66;border-radius:0;box-shadow:3px 3px 0 #171526;font-weight:bold}
+#wrapper .button:hover{background:#bd6651;transform:translateY(-1px)}
+#wrapper .button:focus-visible,#wrapper a:focus-visible{outline:3px solid #9cd0be;outline-offset:3px}
+#wrapper .right_col img{image-rendering:pixelated;border:2px solid #766076;box-shadow:4px 4px 0 #201c30}
+#wrapper .game_frame{background:#242136;border:2px solid #796176}
+@media(max-width:700px){#wrapper .formatted_description{font-size:15px}#wrapper .formatted_description h2{font-size:23px}#wrapper .formatted_description td{padding:9px}#wrapper #inner_column{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){#wrapper .button:hover{transform:none}}

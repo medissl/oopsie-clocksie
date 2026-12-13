@@ -1,0 +1,35 @@
+PASSED 34 opening and regression checks
+boots into menu
+Continue is locked before opening
+keyboard navigation skips locked Continue
+Options opens
+sound option toggles
+motion option toggles
+Start begins animation
+blink shot advances
+bedroom shot advances
+glance shot advances
+wake shot advances
+grab shot advances
+windup shot advances
+impact shot advances
+shatter shot advances
+window shot advances
+god-arrival shot advances
+threat shot advances
+departure shot advances
+shock shot advances
+fade shot advances
+opening finishes into gameplay automatically
+opening unlocks Continue
+god does not follow gameplay
+no bottom controls, lane labels, countdown or ability bars
+gameplay movement still works
+pause works
+pause returns to menu
+Continue opens level picker
+level picker enters unlocked level
+silent checkpoint still works
+physical spike death still works
+checkpoint retry still works
+intro skip is a clean gameplay transition

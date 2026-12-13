@@ -1,0 +1,21 @@
+PASSED 20 encounter learning checks
+three specific ambushes exist
+freeze: blindly holding right dies
+death releases a soul
+soul returns and player reforms
+soul returns to the saved spawn
+freeze: jump triggers the ambush
+freeze: countersteering escapes
+freeze: one-shot teeth retract after the suspended jump
+freeze: return to the lip
+freeze: learned second jump crosses the gap
+freeze: failed retry repeats the same trap
+haste: full jump hits the upper teeth
+haste: short hop clears the ground spike and upper wall
+haste ends on landing, not on a repeating cooldown
+slow: walking triggers approaching teeth
+slow: retreat is blocked
+slow: trying to retreat gets caught
+slow: retry starts the same ambush
+slow: jumping onto the refuge releases the restraint
+slow: approaching teeth pass below the refuge

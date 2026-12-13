@@ -1,0 +1,18 @@
+PASSED 17 live checks
+boot to title
+opening starts run
+real ground collision
+keyboard moves player
+keyboard jump leaves floor
+pause freezes curse
+physical checkpoint trigger
+physical spike kills once
+automatic checkpoint respawn
+slow field changes movement
+haste field changes movement
+freeze field halts player
+death clears time effects
+curse expiry freezes run
+frozen retry preserves checkpoint
+physical throne trigger wins
+restart clears run state

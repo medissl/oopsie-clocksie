@@ -1,0 +1,9 @@
+{
+  "result": "Succeeded",
+  "target": "StandaloneWindows64",
+  "errors": 0,
+  "warnings": 0,
+  "totalBytes": 167717914,
+  "executableBytes": 667136,
+  "outputPath": "C:/Unity Code/Oopsie Clocksie/Builds/Windows/OopsieClocksie.exe"
+}

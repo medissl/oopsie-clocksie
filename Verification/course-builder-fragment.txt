@@ -1,0 +1,111 @@
+        static void LayoutChallenges()
+        {
+            // Honest ground frames the lies. Every permanent change has a reachable alternate route.
+            Ground(0, 10); Ground(12, 16); Ground(19, 36); Ground(40, 49);
+            Ground(56, 71); Ground(75, 113); Ground(116, 129);
+            Enemy(6.1f, 8.1f, 1.3f); Enemy(58, 60, 1.35f);
+            Flag(44, 1); Flag(86, 2);
+
+            var late = MakeTrap("01 - the late floor", TrapKind.LateFloor, new Rect(15.5f, -1, 3, 5));
+            late.primary = Plank("Apparently ordinary paving", 17.5f, 0, 3, .5f, late.transform);
+            late.primaryTarget = new Vector3(21, 0, 0); late.delay = .10f; late.duration = .32f;
+            Platform(15.4f, 20, -1.8f); GroundSpikes(17, -1.8f, 1, threats);
+            Art("The paving seam", "brick", 15.9f, -.1f, 2, threats).transform.localScale = new Vector3(.06f, .2f, 1);
+
+            var bell = MakeTrap("02 - the congratulation bell", TrapKind.BellWeight, new Rect(23.2f, 1.5f, 4, 4)); bell.requireAirborne = true;
+            bell.primary = Weight("Hanging toothed ornament", 25, 5.8f, 2.4f, 1, bell.transform);
+            bell.primaryTarget = new Vector3(25, 3.2f, 0);
+            var teeth = new GameObject("Overhead teeth").transform; teeth.SetParent(bell.primary);
+            for (int i = 0; i < 2; i++) DangerousSpike(24.5f + i, 4.95f, 180, teeth);
+            bell.movingDanger = teeth.gameObject;
+            var lure = Art("A very tempting brass bell", "clock", 25, 2.9f, 3, threats); lure.color = PixelArt.Gold; lure.transform.localScale = Vector3.one * .55f;
+
+            var branch = MakeTrap("03 - the polite tree", TrapKind.Branch, new Rect(32.1f, -1, 2, 5)); branch.delay = .08f; branch.duration = .5f;
+            Art("Polite tree", "tree", 34, 2, -2, threats);
+            var arm = new GameObject("Branch pivot").transform; arm.SetParent(branch.transform); arm.position = new Vector3(34, 1.2f, 0);
+            Plank("Branch that becomes a bridge", 36.2f, 1.45f, 4.4f, .45f, arm);
+            DangerousSpike(38.5f, 1.35f, -90, arm);
+            arm.localRotation = Quaternion.Euler(0, 0, 90); arm.gameObject.SetActive(false); branch.primary = arm;
+            Platform(33, 41.3f, -1.8f); GroundSpikes(37, -1.8f, 1, threats); Platform(40.3f, 41.6f, -.7f);
+
+            var shy = MakeTrap("04 - the shy landing", TrapKind.ShyLanding, new Rect(47.8f, -.5f, 2.7f, 6)); shy.delay = .04f; shy.duration = .42f;
+            shy.primary = Plank("Broad inviting landing", 52, .8f, 3, .5f, shy.transform);
+            shy.primaryTarget = new Vector3(49.1f, 1.1f, 0);
+            Platform(49, 56, -2); Platform(52.2f, 53.2f, -.2f); GroundSpikes(50.5f, -2, 1, threats);
+            // The rail survives the joke and explains why the landing moved.
+            var rail = Art("Landing rail", "brick", 50.8f, -.1f, -1, threats); rail.transform.localScale = new Vector3(5, .10f, 1); rail.color = PixelArt.Gold;
+
+            var refuge = MakeTrap("05 - the suspicious refuge", TrapKind.RefugeDrop, new Rect(61.1f, -1, 2.2f, 5)); refuge.delay = .30f; refuge.duration = .37f;
+            refuge.primary = Weight("A clock above a comfortable stopping place", 63.4f, 6, 1.6f, 2, refuge.transform);
+            refuge.primaryTarget = new Vector3(63.4f, 1, 0); refuge.movingDanger = DangerMask(refuge.primary, 1.85f, 2.2f);
+            Art("Suspiciously nice flowers", "flower", 63.4f, .5f, -1, threats);
+
+            var echo = MakeTrap("06 - the missing beat", TrapKind.EchoHands, new Rect(68, -1, 3, 6));
+            echo.primary = Pendulum("First hand", 73, 5, 4, echo.transform, -65);
+            echo.secondary = Pendulum("The hand you forgot to wait for", 75.5f, 5.1f, 3.8f, echo.transform, 65);
+            Platform(70, 77, -1.8f); Platform(69.4f, 70.8f, 1.2f); GroundSpikes(71.4f, -1.8f, 1, threats);
+
+            var dais = MakeTrap("07 - the impatient dais", TrapKind.RisingDais, new Rect(91.9f, -1, 2.3f, 6)); dais.delay = .08f; dais.duration = .48f;
+            dais.primary = Plank("The step that goes the wrong way", 95, 0, 2, 2, dais.transform);
+            dais.primaryTarget = new Vector3(95, 1.8f, 0);
+            var sideTeeth = new GameObject("Exposed side teeth").transform; sideTeeth.SetParent(dais.primary);
+            DangerousSpike(93.85f, -.7f, 90, sideTeeth); DangerousSpike(96.15f, -.7f, -90, sideTeeth);
+            sideTeeth.gameObject.SetActive(false); dais.reveal = sideTeeth.gameObject;
+            Platform(91.8f, 93.2f, .7f); Platform(97, 98.4f, .7f);
+
+            var door = MakeTrap("08 - the evasive doorway", TrapKind.EvasiveDoor, new Rect(103.6f, -1, 3, 6)); door.delay = .04f; door.duration = .58f;
+            door.primary = Art("The door that refuses visitors", "gate", 107, 2.5f, 2, door.transform).transform;
+            door.primaryTarget = new Vector3(114, 2.5f, 0);
+            door.secondary = Weight("The shutter behind the fake exit", 106.5f, 6, 1.5f, 2, door.transform);
+            door.secondaryTarget = new Vector3(106.5f, 1, 0); door.movingDanger = DangerMask(door.secondary, 1.75f, 2.2f);
+            var doorRail = Art("Door rail", "brick", 110.5f, -.14f, 1, threats); doorRail.transform.localScale = new Vector3(9, .12f, 1); doorRail.color = PixelArt.Gold;
+
+            var bridge = MakeTrap("09 - the applause bridge", TrapKind.LastBridge, new Rect(112.6f, -1, 2.5f, 6)); bridge.delay = .05f; bridge.duration = .32f;
+            bridge.primary = Plank("Familiar paving with a different punchline", 114.5f, 0, 3, .5f, bridge.transform);
+            bridge.primaryTarget = new Vector3(114.5f, -2, 0);
+            Platform(112.5f, 117, -2); Platform(114.1f, 114.8f, -.5f); GroundSpikes(115, -2, 1, threats);
+
+            var goal = Art("The real throne - honest victory", "gate", 121, 2.5f, 2, scenery);
+            var goalBox = goal.gameObject.AddComponent<BoxCollider2D>(); goalBox.isTrigger = true; goalBox.size = new Vector2(2, 4); goal.gameObject.AddComponent<ThroneDoor>();
+        }
+        static DeceptiveTrap MakeTrap(string name, TrapKind kind, Rect trigger)
+        { var go = new GameObject(name); go.transform.SetParent(threats); var trap = go.AddComponent<DeceptiveTrap>(); trap.kind = kind; trap.trigger = trigger; return trap; }
+        static Transform Plank(string name, float x, float top, float width, float height, Transform parent)
+        {
+            var root = new GameObject(name).transform; root.SetParent(parent); root.position = new Vector3(x, top, 0); root.gameObject.layer = 6;
+            var box = root.gameObject.AddComponent<BoxCollider2D>(); box.size = new Vector2(width, height); box.offset = new Vector2(0, -height / 2);
+            for (int column = 0; column < Mathf.CeilToInt(width); column++) for (int row = 0; row < Mathf.CeilToInt(height); row++)
+            {
+                float w = Mathf.Min(1, width - column), h = Mathf.Min(1, height - row);
+                var sr = Art("Clockwork masonry", row == 0 ? "grass" : "brick", x - width / 2 + column + w / 2, top - row - h / 2, 1, root);
+                sr.transform.localScale = new Vector3(w, h, 1);
+            }
+            return root;
+        }
+        static Transform Weight(string name, float x, float y, float width, float height, Transform parent)
+        {
+            var root = new GameObject(name).transform; root.SetParent(parent); root.position = new Vector3(x, y, 0); root.gameObject.layer = 6;
+            root.gameObject.AddComponent<BoxCollider2D>().size = new Vector2(width, height);
+            var sr = Art("Offended clock ornament", "clock", x, y, 4, root); sr.transform.localScale = new Vector3(width / 1.5f, height / 1.5f, 1);
+            return root;
+        }
+        static GameObject DangerMask(Transform parent, float width, float height)
+        {
+            var go = new GameObject("Danger only while falling"); go.transform.SetParent(parent); go.transform.localPosition = Vector3.zero;
+            var box = go.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(width, height); go.AddComponent<SpikeTrap>(); go.SetActive(false); return go;
+        }
+        static Transform Pendulum(string name, float x, float y, float length, Transform parent, float angle)
+        {
+            var root = new GameObject(name).transform; root.SetParent(parent); root.position = new Vector3(x, y, 0);
+            var beam = Art("Minute hand", "brick", x, y - length / 2, 2, root); beam.transform.localScale = new Vector3(.14f, length, 1); beam.color = PixelArt.Gold;
+            var face = Art("Hostile clock face", "enemy", x, y - length, 4, root); face.gameObject.AddComponent<BoxCollider2D>().isTrigger = true; face.gameObject.AddComponent<SpikeTrap>();
+            Art("Visible clock pivot", "clock", x, y, 3, root).transform.localScale = Vector3.one * .35f;
+            root.localRotation = Quaternion.Euler(0, 0, angle); return root;
+        }
+        static void GroundSpikes(float x, float top, int count, Transform parent)
+        { for (int i = 0; i < count; i++) DangerousSpike(x + i + .5f, top + .5f, 0, parent); }
+        static void DangerousSpike(float x, float y, float angle, Transform parent)
+        {
+            var sr = Art("Revealed teeth", "spike", x, y, 4, parent); sr.transform.localRotation = Quaternion.Euler(0, 0, angle);
+            var box = sr.gameObject.AddComponent<BoxCollider2D>(); box.isTrigger = true; box.size = new Vector2(.58f, .65f); box.offset = new Vector2(0, -.06f); sr.gameObject.AddComponent<SpikeTrap>();
+        }
