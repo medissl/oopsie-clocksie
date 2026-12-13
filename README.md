@@ -8,8 +8,9 @@ A retro 2D platforming adventure by **Medissl**: five pixel-art chapters and a v
 
 - [Play in your browser or download for Windows](https://medissl.itch.io/oopsie-clocksie)
 - [Cinematic gameplay trailer](Publishing/Media/oopsie-clocksie-trailer.mp4)
+- [Watch the official trailer on YouTube](https://youtu.be/c6wkKnMKOSI)
 
-Free to play, with optional tips. Desktop keyboard recommended for the browser edition.
+Free to play. Desktop keyboard recommended for the browser edition.
 
 ## Controls
 

@@ -86,7 +86,7 @@ def brand():
     big=logo.resize((732,396),NEAREST)
     end.paste(big,((1280-big.width)//2,66),big)
     d.text((640,507),'TIME HEALS NOTHING.',font=font(34,True),fill=GOLD,anchor='mm')
-    d.text((640,575),'PLAY FREE / TIPS OPTIONAL',font=font(25,True),fill=PAPER,anchor='mm')
+    d.text((640,575),'PLAY FREE / BROWSER + WINDOWS',font=font(25,True),fill=PAPER,anchor='mm')
     d.text((640,631),'medissl.itch.io/oopsie-clocksie',font=font(23),fill='#bdb4ba',anchor='mm')
     end.save(MEDIA/'trailer-end.png')
 

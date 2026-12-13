@@ -20,6 +20,8 @@
 /Assets/_Recovery/
 /Assets/_Recovery.meta
 *.log
+__pycache__/
+*.pyc
 
 /Assets/WebGLTemplates/Clocksie/trailer.mp4
 /Assets/WebGLTemplates/Clocksie/trailer.mp4.meta

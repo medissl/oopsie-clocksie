@@ -1,0 +1,3 @@
+Tool: built-in Imagegen, reference-guided generation.
+References: native-logo.png, native-god.png, launch-review-13.png (captured player).
+Prompt: Professional 16:9 YouTube promotional key art for Oopsie Clocksie. Crisp retro pixel-art poster in indigo, brass, cream and teal. Huge smug clock-faced God of Time on the right; panicked teal-haired pajama-wearing protagonist on the left; one smashed red alarm clock at lower center. Strong expressive faces, cinematic rim light, clear silhouette and mobile-size readability. Large exact headline IT HAD / A DAD. Official game logo smaller at bottom left, first O shaped as an alarm clock. No gameplay solutions, ending spoilers, arrows, badges, fake awards or extra text.

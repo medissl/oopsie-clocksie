@@ -1,59 +1,145 @@
 {
-  "plannedSeconds": 28.900000000000002,
+  "seconds": 32.7,
   "segments": [
-    {
-      "source": "intro",
-      "start": 0,
-      "seconds": 1.7,
-      "caption": null
-    },
-    {
-      "source": "intro",
-      "start": 3.0,
-      "seconds": 6.8,
-      "caption": null
-    },
-    {
-      "source": "01-card",
-      "start": 0,
-      "seconds": 1.6,
-      "caption": null
-    },
-    {
-      "source": "intro",
-      "start": 14.6,
-      "seconds": 4.3,
-      "caption": null
-    },
-    {
-      "source": "honest",
-      "start": 0,
-      "seconds": 4.6,
-      "caption": null
-    },
-    {
-      "source": "02-card",
-      "start": 0,
-      "seconds": 1.6,
-      "caption": null
-    },
-    {
-      "source": "honest",
-      "start": 0.6,
-      "seconds": 2.8,
-      "caption": null
-    },
-    {
-      "source": "intro",
-      "start": 28,
-      "seconds": 1.7,
-      "caption": null
-    },
-    {
-      "source": "trailer-end",
-      "start": 0,
-      "seconds": 3.8,
-      "caption": null
-    }
-  ]
+    [
+      "intro",
+      0,
+      0.7,
+      null
+    ],
+    [
+      "intro",
+      8.3,
+      0.9,
+      null
+    ],
+    [
+      "intro",
+      28.4,
+      0.6,
+      null
+    ],
+    [
+      "accident",
+      0,
+      1.3,
+      null
+    ],
+    [
+      "intro",
+      14.7,
+      1.8,
+      null
+    ],
+    [
+      "grudge",
+      0,
+      0.9,
+      null
+    ],
+    [
+      "honest",
+      0,
+      4,
+      null
+    ],
+    [
+      "coin-pop",
+      0,
+      1.3,
+      [
+        850,
+        478,
+        70,
+        160
+      ]
+    ],
+    [
+      "simple",
+      0,
+      1.3,
+      null
+    ],
+    [
+      "time-god",
+      0.3,
+      2.7,
+      null
+    ],
+    [
+      "slow-fail",
+      0,
+      1.3,
+      [
+        800,
+        450,
+        150,
+        220
+      ]
+    ],
+    [
+      "freeze-fail",
+      0,
+      0.8,
+      [
+        800,
+        450,
+        140,
+        240
+      ]
+    ],
+    [
+      "rush-fail",
+      0,
+      1.2,
+      [
+        800,
+        450,
+        140,
+        200
+      ]
+    ],
+    [
+      "clock-delivery",
+      0.15,
+      1.6,
+      [
+        800,
+        450,
+        100,
+        200
+      ]
+    ],
+    [
+      "soul-return",
+      0.1,
+      5.4,
+      null
+    ],
+    [
+      "four-nopes",
+      0,
+      1,
+      null
+    ],
+    [
+      "literal-duck",
+      0.1,
+      1.5,
+      null
+    ],
+    [
+      "intro",
+      28.4,
+      0.6,
+      null
+    ],
+    [
+      "trailer-end",
+      0,
+      3.8,
+      null
+    ]
+  ],
+  "footage": "Real Unity gameplay, chapters 1, 2, 3 and 5. No ending or solved traps."
 }
