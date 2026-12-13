@@ -31,14 +31,15 @@
 </head>
 <body>
   <main id="stage">
-    <canvas id="game" width="960" height="540" tabindex="0" aria-label="Oopsie Clocksie game. Move with A and D or arrow keys, jump with Space, hold R to retry."></canvas>
+    <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Oopsie Clocksie game. Move with A and D or arrow keys, jump with Space, hold R to retry."></canvas>
     <div id="loading"><h1>Oopsie Clocksie</h1><p>Rewinding a perfectly normal morning…<br>Desktop keyboard recommended.</p><progress id="progress" max="1" value="0"></progress><p id="error" role="alert"></p></div>
     <section id="entry" aria-label="Oopsie Clocksie launch screen"><div class="pitch"><img src="logo.png" alt="Oopsie Clocksie"><p>You broke a clock.<br>It had a dad.</p><button id="play" type="button">Play game</button><button id="watch" type="button">▶ Watch trailer</button></div></section>
     <dialog id="trailer"><button id="close" type="button" aria-label="Close trailer">×</button><video controls playsinline preload="none" poster="trailer-poster.png"><source src="trailer.mp4" type="video/mp4">Your browser cannot play this trailer.</video></dialog>
   </main>
   <script>
     const canvas=document.querySelector('#game'),loading=document.querySelector('#loading'),progress=document.querySelector('#progress');
-    const config={dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:'Medissl',productName:'Oopsie Clocksie',productVersion:'{{{ PRODUCT_VERSION }}}'};
+    // Fixed 2x pixel buffer: browser DPI and fullscreen changes only scale the final image.
+    const config={matchWebGLToCanvasSize:false,devicePixelRatio:1,dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:'Medissl',productName:'Oopsie Clocksie',productVersion:'{{{ PRODUCT_VERSION }}}'};
     const loader=document.createElement('script');loader.src='Build/{{{ LOADER_FILENAME }}}';
     loader.onload=()=>createUnityInstance(canvas,config,value=>progress.value=value).then(instance=>{loading.hidden=true;loading.style.display='none';canvas.focus();window.clocksie=instance}).catch(error=>document.querySelector('#error').textContent='The clock refused to start. Try a recent desktop browser, or download the Windows version.\n'+error);
     loader.onerror=()=>document.querySelector('#error').textContent='The game files could not load. Refresh to try again.';

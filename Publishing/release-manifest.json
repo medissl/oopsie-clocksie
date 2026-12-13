@@ -1,0 +1,16 @@
+{
+  "Oopsie-Clocksie-1.0.0-WebGL.zip": {
+    "bytes": 21140797,
+    "sha256": "ce8c9d72297d45760c050c634879aa66771b34f48608453c1a57161f9fc0bfc1",
+    "zipIntegrity": null,
+    "files": 9,
+    "rootIndex": true
+  },
+  "Oopsie-Clocksie-1.0.0-Windows-x64.zip": {
+    "bytes": 38633679,
+    "sha256": "d1898118ec13abd9e686df20fa25a861c980d0a727884fcf26867a9a801e761e",
+    "zipIntegrity": null,
+    "files": 194,
+    "rootIndex": false
+  }
+}
